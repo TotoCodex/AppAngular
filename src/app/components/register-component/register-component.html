@@ -1,0 +1,38 @@
+<div class="register-container">
+  <h2 class="register-title">Registro</h2>
+
+  <!-- 🔔 Mensaje visual -->
+  <div *ngIf="message" class="message-box" [ngClass]="messageType">
+    {{ message }}
+  </div>
+
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form">
+    <div>
+      <label class="register-label">Nombre</label>
+      <input type="text" formControlName="nombre" class="register-input" />
+    </div>
+
+    <div>
+      <label class="register-label">Apellido</label>
+      <input type="text" formControlName="apellido" class="register-input" />
+    </div>
+
+    <div>
+      <label class="register-label">Email</label>
+      <input type="email" formControlName="email" class="register-input" />
+    </div>
+
+    <div>
+      <label class="register-label">Contraseña</label>
+      <input type="password" formControlName="password" class="register-input" />
+    </div>
+
+    <button 
+      type="submit"
+      [disabled]="registerForm.invalid"
+      class="register-button"
+    >
+      Registrarse
+    </button>
+  </form>
+</div>

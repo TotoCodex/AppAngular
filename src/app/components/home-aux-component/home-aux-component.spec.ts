@@ -1,0 +1,23 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { HomeAuxComponent } from './home-aux-component';
+
+describe('HomeAuxComponent', () => {
+  let component: HomeAuxComponent;
+  let fixture: ComponentFixture<HomeAuxComponent>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [HomeAuxComponent]
+    })
+    .compileComponents();
+
+    fixture = TestBed.createComponent(HomeAuxComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
