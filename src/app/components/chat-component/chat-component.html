@@ -1,0 +1,26 @@
+<div class="chat-container">
+  <div class="chat-header">Chat en Vivo</div>
+
+  <div class="chat-messages" #chatMessages>
+    <div *ngFor="let msg of messages" class="chat-message">
+      <span class="user">
+        {{ msg.user_email }}
+      </span>
+      <span class="time">
+        {{ msg.created_at | date:'shortTime' }}
+      </span>
+      <div class="text">{{ msg.content }}</div>
+    </div>
+  </div>
+
+  <form (ngSubmit)="sendMessage()" class="chat-input">
+    <input
+      [(ngModel)]="newMessage"
+      name="message"
+      placeholder="Escriba un mensaje..."
+      required
+      autocomplete="off"
+    />
+    <button type="submit">Enviar</button>
+  </form>
+</div>

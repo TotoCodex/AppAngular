@@ -52,4 +52,21 @@ export class LoginComponent {
     alert(`✅ Bienvenido ${email}`);
     this.router.navigate(['/home-aux']);
   }
+
+  /**
+   * Fill in account credentials quickly.
+   * @param email preset email
+   * @param password preset password
+   * @param autoLogin if true, auto-submit after filling
+   */
+  fillAccount(email: string, password: string, autoLogin: boolean = false): void {
+    this.loginForm.patchValue({
+      email: email,
+      password: password
+    });
+
+    if (autoLogin) {
+      this.onSubmit();
+    }
+  }
 }

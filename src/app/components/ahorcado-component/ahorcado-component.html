@@ -1,0 +1,18 @@
+<div class="ahorcado-game">
+  <h2>Ahorcado Test</h2>
+
+  <p>Word: 
+    <span *ngFor="let char of wordToGuess.split('')">
+      {{ guessedLetters.includes(char) ? char : '_' }}
+    </span>
+  </p>
+
+  <p>Incorrect guesses: {{ incorrectGuesses }}</p>
+
+  <div>
+    <button *ngFor="let letter of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')"
+            (click)="guessLetter(letter)">
+      {{ letter }}
+    </button>
+  </div>
+</div>
