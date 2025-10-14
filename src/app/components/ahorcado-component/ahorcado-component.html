@@ -1,18 +1,30 @@
 <div class="ahorcado-game">
-  <h2>Ahorcado Test</h2>
+  <h2>Ahorcado</h2>
 
-  <p>Word: 
+  <!-- Hangman sprite -->
+  <img [src]="currentSprite" alt="Ahorcado" class="sprite-image" />
+
+  <!-- Word display -->
+  <p class="word">
     <span *ngFor="let char of wordToGuess.split('')">
       {{ guessedLetters.includes(char) ? char : '_' }}
     </span>
   </p>
 
-  <p>Incorrect guesses: {{ incorrectGuesses }}</p>
-
-  <div>
+  <!-- Letters buttons -->
+  <div class="letters">
     <button *ngFor="let letter of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')"
-            (click)="guessLetter(letter)">
+            (click)="guessLetter(letter)"
+            [disabled]="guessedLetters.includes(letter) || gameOver">
       {{ letter }}
     </button>
   </div>
+
+  <!-- Status -->
+  <p *ngIf="gameOver" class="status">
+    {{ win ? '¡Ganaste!' : 'Perdiste 😞' }}
+  </p>
+
+  <!-- Restart button -->
+  <button (click)="restartGame()" class="restart-btn">Reiniciar Juego</button>
 </div>

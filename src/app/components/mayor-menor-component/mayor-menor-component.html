@@ -1,0 +1,37 @@
+<div class="juego-container">
+  <h2>🃏 Juego: Mayor o Menor</h2>
+
+  <!-- Loading state -->
+  <div *ngIf="loading" class="loading">
+    ⏳ Cargando cartas...
+  </div>
+
+  <!-- Game content -->
+  <div *ngIf="!loading && cartaActual">
+
+    <!-- Current card -->
+    <div class="carta-container">
+      <img [src]="getCartaImagen(cartaActual)" alt="Carta actual" class="carta" />
+    </div>
+
+    <!-- Remaining cards -->
+    <p>Cartas restantes: <strong>{{ cartasRestantes }}</strong></p>
+
+    <!-- Scores -->
+    <p>Puntaje actual: <strong>{{ puntaje }}</strong></p>
+    <p>Puntaje total: <strong>{{ puntosTotales }}</strong></p>
+
+    <!-- Feedback message -->
+    <p class="mensaje" *ngIf="mensaje">{{ mensaje }}</p>
+
+    <!-- Guess buttons -->
+    <div class="botones">
+      <button (click)="adivinar('menor')" [disabled]="juegoTerminado">Menor</button>
+      <button (click)="adivinar('igual')" [disabled]="juegoTerminado">=</button>
+      <button (click)="adivinar('mayor')" [disabled]="juegoTerminado">Mayor</button>
+    </div>
+
+    <!-- Restart button -->
+    <button *ngIf="juegoTerminado" (click)="iniciarJuego()">Reiniciar</button>
+  </div>
+</div>

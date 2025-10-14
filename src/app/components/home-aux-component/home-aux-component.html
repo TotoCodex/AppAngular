@@ -18,19 +18,20 @@
       <h1 class="game-title">Selecciona un Juego</h1>
       <div class="game-buttons">
         <button class="game-button ahorcado" (click)="selectGame('ahorcado')">AHORCADO</button>
-        <button class="game-button preguntados">PREGUNTADOS</button>
-        <button class="game-button mayor-menor">MAYOR O MENOR</button>
+        <button class="game-button preguntados" (click)="selectGame('preguntados')">PREGUNTADOS</button>
+        <button class="game-button mayor-menor" (click)="selectGame('mayor-menor')">MAYOR O MENOR</button>
         <button class="game-button propio">PROPIO</button>
       </div>
     </div>
 
-    <!-- Show Ahorcado -->
-    <app-ahorcado-component *ngIf="selectedGame === 'ahorcado'"></app-ahorcado-component>
-  </div>
+    <!-- Chat Panel -->
+    <div *ngIf="isChatOpen" class="chat-panel">
+      <app-chat (closeChatEvent)="closeChat()"></app-chat>
+    </div>
 
-  <!-- Chat Panel -->
-  <div *ngIf="isChatOpen" class="chat-panel">
-    <button class="chat-close-button" (click)="closeChat()">×</button>
-    <app-chat></app-chat>
+    <!-- Game Components -->
+    <app-ahorcado-component *ngIf="selectedGame === 'ahorcado'"></app-ahorcado-component>
+    <app-mayor-menor *ngIf="selectedGame === 'mayor-menor'"></app-mayor-menor>
+    <app-preguntados *ngIf="selectedGame === 'preguntados'"></app-preguntados>
   </div>
 </div>

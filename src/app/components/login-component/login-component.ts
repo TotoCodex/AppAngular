@@ -2,16 +2,19 @@ import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { supabase } from '../../../supabaseClient';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-login',
-  standalone: true,
-  imports: [ReactiveFormsModule],
+  standalone: true, // <-- Make standalone
+  imports: [ReactiveFormsModule, CommonModule], // <-- Required modules
   templateUrl: './login-component.html',
   styleUrls: ['./login-component.scss']
 })
 export class LoginComponent {
   loginForm: FormGroup;
+  message: string | null = null;
+  messageType: 'success' | 'error' | null = null;
 
   constructor(private fb: FormBuilder, private router: Router) {
     this.loginForm = this.fb.group({
@@ -31,8 +34,7 @@ export class LoginComponent {
     });
 
     if (authError) {
-      console.error('❌ Error al iniciar sesión:', authError.message);
-      alert('❌ Credenciales inválidas. Intenta nuevamente.');
+      this.setMessage('Credenciales no válidas.', 'error');
       return;
     }
 
@@ -49,24 +51,22 @@ export class LoginComponent {
       console.warn('⚠️ Usuario autenticado, pero no se pudo guardar el login:', updateError.message);
     }
 
-    alert(`✅ Bienvenido ${email}`);
-    this.router.navigate(['/home-aux']);
+    const userEmail = authData.user?.email || email;
+    this.setMessage(`✅ Bienvenido ${userEmail}`, 'success');
+
+    setTimeout(() => {
+      this.router.navigate(['/home-aux']);
+    }, 1000);
   }
 
-  /**
-   * Fill in account credentials quickly.
-   * @param email preset email
-   * @param password preset password
-   * @param autoLogin if true, auto-submit after filling
-   */
   fillAccount(email: string, password: string, autoLogin: boolean = false): void {
-    this.loginForm.patchValue({
-      email: email,
-      password: password
-    });
+    this.loginForm.patchValue({ email, password });
 
-    if (autoLogin) {
-      this.onSubmit();
-    }
+    if (autoLogin) this.onSubmit();
+  }
+
+  private setMessage(message: string, type: 'success' | 'error') {
+    this.message = message;
+    this.messageType = type;
   }
 }

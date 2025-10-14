@@ -4,9 +4,31 @@
   align-items: center;
   font-family: Arial, sans-serif;
 
-  button {
+  .sprite-image {
+    width: 200px;      /* control displayed width */
+    height: auto;      /* maintain aspect ratio */
+    display: block;
+    margin: 20px auto;
+  }
+
+  .letters button {
     margin: 2px;
     padding: 5px 10px;
+    width: 35px;       /* optional fixed width */
+    height: 35px;      /* optional fixed height */
     cursor: pointer;
+  }
+
+  .word {
+    font-size: 2rem;
+    letter-spacing: 0.3rem;
+    text-align: center;
+  }
+
+  .status {
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 10px;
   }
 }

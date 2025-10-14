@@ -1,4 +1,8 @@
 <div class="max-w-md mx-auto mt-20 p-8 bg-white rounded shadow-lg">
+  <div *ngIf="message" class="message-box" [ngClass]="messageType">
+    {{ message }}
+  </div>
+
   <h2 class="text-3xl font-bold text-center text-blue-600 mb-6">
     Iniciar Sesión
   </h2>

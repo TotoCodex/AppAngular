@@ -1,0 +1,26 @@
+<div class="juego-container">
+  <h2>🧠 Trivia Dragon Ball</h2>
+
+  <div *ngIf="loading" class="loading">
+    ⏳ Cargando personajes...
+  </div>
+
+  <div *ngIf="!loading && personajeActual">
+    <p><strong>Personaje actual:</strong> {{ personajeActual.name }}</p>
+    <p><strong>Origen:</strong> {{ personajeActual.origin || 'Desconocido' }}</p>
+    <p><strong>Especie:</strong> {{ personajeActual.species || 'Desconocida' }}</p>
+    <p><strong>Afiliaciones:</strong> {{ personajeActual.affiliations?.join(', ') || 'Ninguna' }}</p>
+
+    <p>Puntaje actual: <strong>{{ puntaje }}</strong></p>
+    <p>Puntaje total: <strong>{{ puntosTotales }}</strong></p>
+    <p class="mensaje" *ngIf="mensaje">{{ mensaje }}</p>
+
+    <div class="botones">
+      <input #respuesta type="text" placeholder="Escribe el nombre..." />
+      <button (click)="adivinar(respuesta.value)" [disabled]="juegoTerminado">Adivinar</button>
+    </div>
+
+    <button *ngIf="juegoTerminado" (click)="iniciarJuego()">Reiniciar</button>
+    <p>Personajes restantes: {{ personajes.length }}</p>
+  </div>
+</div>

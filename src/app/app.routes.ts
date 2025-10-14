@@ -1,21 +1,21 @@
 import { Routes } from '@angular/router';
-import { QuienSoyComponent } from './components/quien-soy-component/quien-soy-component';
-import { HomeComponent } from './components/home-component/home-component';
-import { RegisterComponent } from './components/register-component/register-component';
-import { LoginComponent } from './components/login-component/login-component';
-import { HomeAuxComponent } from './components/home-aux-component/home-aux-component';
-import { ChatComponent } from './components/chat-component/chat-component';
-import { AhorcadoComponent } from './components/ahorcado-component/ahorcado-component';
-
-
 
 export const routes: Routes = [
-  { path: 'home', component: HomeComponent },
-  { path: 'quien-soy', component: QuienSoyComponent },
-  { path: 'register', component: RegisterComponent },
-  { path: 'home-aux', component: HomeAuxComponent },
-  { path: 'login', component: LoginComponent },
-  { path: 'chat', component: ChatComponent},
-  { path: 'ahorcado', component: AhorcadoComponent},
+  { path: 'home', loadComponent: () => import('./components/home-component/home-component').then(c => c.HomeComponent) },
+  { path: 'login', loadComponent: () => import('./components/login-component/login-component').then(c => c.LoginComponent) },
+  { path: 'quien-soy', loadComponent: () => import('./components/quien-soy-component/quien-soy-component').then(c => c.QuienSoyComponent) },
+  { path: 'register', loadComponent: () => import('./components/register-component/register-component').then(c => c.RegisterComponent) },
+
+  // Lazy-load HomeAux and its children
+  {
+    path: 'home-aux',
+    loadComponent: () => import('./components/home-aux-component/home-aux-component').then(c => c.HomeAuxComponent),
+    children: [
+      { path: 'chat', loadComponent: () => import('./components/chat-component/chat-component').then(c => c.ChatComponent) },
+      { path: 'ahorcado', loadComponent: () => import('./components/ahorcado-component/ahorcado-component').then(c => c.AhorcadoComponent) },
+      { path: 'mayor-menor', loadComponent: () => import('./components/mayor-menor-component/mayor-menor-component').then(c => c.MayorMenorComponent) },
+    ]
+  },
+
   { path: '', redirectTo: '/home', pathMatch: 'full' }
 ];

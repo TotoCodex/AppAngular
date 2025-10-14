@@ -1,12 +1,12 @@
-import { Component, OnInit, NgZone } from '@angular/core';
+import { Component, OnInit, NgZone, EventEmitter, Output, ViewChild, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { supabase } from '../../../supabaseClient';
 
 @Component({
   selector: 'app-chat',
-  standalone: true,
-  imports: [CommonModule, FormsModule],
+  standalone: true, // <-- standalone
+  imports: [CommonModule, FormsModule], // <-- required modules
   templateUrl: './chat-component.html',
   styleUrls: ['./chat-component.scss'],
 })
@@ -14,6 +14,9 @@ export class ChatComponent implements OnInit {
   messages: any[] = [];
   newMessage: string = '';
   user: any;
+
+  @Output() closeChatEvent = new EventEmitter<void>();
+  @ViewChild('chatMessages') private chatMessagesRef!: ElementRef;
 
   constructor(private ngZone: NgZone) {}
 
@@ -33,6 +36,8 @@ export class ChatComponent implements OnInit {
       .order('created_at', { ascending: true });
     this.messages = data || [];
 
+    setTimeout(() => this.scrollToBottom(), 50);
+
     // Subscribe to real-time inserts
     supabase
       .channel('room1')
@@ -40,24 +45,26 @@ export class ChatComponent implements OnInit {
         'postgres_changes',
         { event: 'INSERT', schema: 'public', table: 'messages' },
         (payload) => {
-          // Update the messages array inside Angular zone
           this.ngZone.run(() => {
             this.messages = [...this.messages, payload.new];
+            setTimeout(() => this.scrollToBottom(), 50);
           });
         }
       )
       .subscribe();
   }
 
+  onCloseClick() {
+    this.closeChatEvent.emit(); // notify parent
+  }
+
   async sendMessage() {
     if (!this.newMessage.trim()) return;
-
     if (!this.user) {
       alert('You must be logged in to send messages.');
       return;
     }
 
-    // Insert message with user email
     const { error } = await supabase.from('messages').insert({
       content: this.newMessage,
       user_id: this.user.id,
@@ -67,7 +74,17 @@ export class ChatComponent implements OnInit {
     if (error) {
       console.error('Error sending message:', error.message);
     } else {
-      this.newMessage = ''; // clear input
+      this.newMessage = '';
+      setTimeout(() => this.scrollToBottom(), 50);
+    }
+  }
+
+  private scrollToBottom(): void {
+    try {
+      const container = this.chatMessagesRef.nativeElement;
+      container.scrollTo({ top: container.scrollHeight, behavior: 'smooth' });
+    } catch (err) {
+      console.error('Error scrolling chat:', err);
     }
   }
 }

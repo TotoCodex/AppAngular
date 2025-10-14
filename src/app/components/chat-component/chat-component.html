@@ -1,18 +1,29 @@
 <div class="chat-container">
-  <div class="chat-header">Chat en Vivo</div>
+  <!-- Chat Header -->
+  <div class="chat-header">
+    <span>Chat en Vivo</span>
+    <button class="chat-close-button" (click)="onCloseClick()">×</button>
+  </div>
 
+  <!-- Messages -->
   <div class="chat-messages" #chatMessages>
-    <div *ngFor="let msg of messages" class="chat-message">
-      <span class="user">
-        {{ msg.user_email }}
-      </span>
-      <span class="time">
-        {{ msg.created_at | date:'shortTime' }}
-      </span>
-      <div class="text">{{ msg.content }}</div>
+    <div 
+      *ngFor="let msg of messages"
+      class="chat-message"
+      [ngClass]="{
+        'chat-message-right': msg.user_email === user?.email,
+        'chat-message-left': msg.user_email !== user?.email
+      }"
+    >
+      <div class="message-content">
+        <span class="user">{{ msg.user_email }}</span>
+        <div class="text">{{ msg.content }}</div>
+        <span class="time">{{ msg.created_at | date:'shortTime' }}</span>
+      </div>
     </div>
   </div>
 
+  <!-- Input -->
   <form (ngSubmit)="sendMessage()" class="chat-input">
     <input
       [(ngModel)]="newMessage"

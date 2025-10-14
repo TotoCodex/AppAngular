@@ -84,6 +84,23 @@
   }
 }
 
+/* Close button inside chat */
+  .chat-close-button {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background: transparent;
+    border: none;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    transition: color 0.2s ease;
+  
+    &:hover {
+      color: #ef4444;
+    }
+  }
 .chat-button {
   right: 7.5rem;
   background-color: #3b82f6;
@@ -171,23 +188,7 @@
   animation: slideIn 0.3s ease forwards;
 }
 
-/* Close button inside chat */
-.chat-close-button {
-  position: absolute;
-  top: 1rem;
-  left: 1rem;
-  background: transparent;
-  border: none;
-  font-size: 1.5rem;
-  font-weight: bold;
-  color: white;
-  cursor: pointer;
-  transition: color 0.2s ease;
 
-  &:hover {
-    color: #ef4444;
-  }
-}
 
 /* Slide-in animation */
 @keyframes slideIn {
