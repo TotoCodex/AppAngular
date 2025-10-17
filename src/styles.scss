@@ -1,0 +1,46 @@
+/* Reset default browser spacing */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Full viewport */
+html, body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden; /* prevent scrolling */
+  background-color: #121214; /* dark theme */
+  color: #f0f0f0;
+  font-family: 'Arial', sans-serif;
+}
+
+/* Root container: full screen, centered */
+#app-root {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center; /* horizontal center */
+  align-items: center;     /* vertical center */
+  flex-direction: column;
+}
+
+/* Main content full width/height */
+.main-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Make game/form containers fill space correctly */
+.game-container, .home-container, .form-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}

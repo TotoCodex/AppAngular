@@ -1,0 +1,42 @@
+<div class="contenedor-juego" [ngClass]="{'expanded-ranking': juegoTerminado}">
+  <div class="info">
+    <p>Puntaje: {{ puntaje }}</p>
+    <p>Vidas: ❤️ x{{ vidas }}</p>
+  </div>
+
+  <div class="jugador" [ngStyle]="{ left: jugadorX + 'px' }"></div>
+
+  <div
+    *ngFor="let bloque of bloques"
+    class="bloque"
+    [ngStyle]="{ left: bloque.x + 'px', top: bloque.y + 'px' }"
+  ></div>
+
+  <div *ngIf="juegoTerminado" class="overlay">
+    <h2>💀 Juego Terminado</h2>
+    <p>Puntaje final: <strong>{{ puntaje }}</strong></p>
+
+    <div class="ranking-container">
+      <h3>🏆 Top 5 Puntajes</h3>
+      <table class="ranking-table">
+        <thead>
+          <tr>
+            <th>Pos.</th>
+            <th>Jugador</th>
+            <th>Puntaje</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of ranking; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>{{ item.jugador }}</td>
+            <td>{{ item.puntaje }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <button (click)="reiniciar()">Jugar de nuevo</button>
+    <button (click)="salir()">Salir</button>
+  </div>
+</div>

@@ -1,201 +1,149 @@
-/* Container for entire layout */
+/* ===== MAIN CONTAINER (UNCHANGED) ===== */
 .game-container {
   display: flex;
   min-height: 100vh;
-  background-color: #f3f4f6;
-  position: relative;
-  overflow-x: hidden;
+  padding-top: 15vh;
+  background-color: #1a1b1e; /* dark background */
+  color: #f3e8ff;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
 }
 
-/* Left Sidebar */
-.user-sidebar {
-  width: 60px; // collapsed width
-  background-color: #1f2937;
-  color: white;
+/* ===== MAIN CONTENT (ADJUSTED) ===== */
+.main-content {
+  flex: 1;
+  margin-left: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  padding: 1rem 0;
-  font-weight: bold;
-  transition: width 0.3s ease;
-
-  &.open {
-    width: 200px; // expanded width
-  }
-
-  .sidebar-toggle {
-    background: transparent;
-    border: none;
-    color: white;
-    font-size: 1.5rem;
-    margin: 1rem 0;
-    cursor: pointer;
-  }
-
-  .sidebar-content {
-    margin-top: 2rem;
-    text-align: center;
-    word-break: break-all;
-    width: 100%;
-  }
-
-  .user-email {
-    font-size: 1rem;
-  }
+  padding: 2rem;
+  position: relative;
+  width: 100%;
 }
 
-/* Main Content */
-.main-content {
-  flex: 1;
-  padding: 2rem;
+/* ===== TOP BUTTONS (Desktop Default: Top-Left - NOW with 30px top offset) ===== */
+.logout-button, .chat-button {
+  position: absolute;
+  /* UPDATED: Changed 1rem to 30px for more top padding */
+  top: 60px; 
+  left: 114rem; /* Existing side padding */
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  border: none;
+  cursor: pointer;
+  color: #fff;
+  background: linear-gradient(135deg, #9333ea, #a855f7);
+  transition: all 0.3s ease;
+  z-index: 999;
+}
+
+.logout-button:hover, .chat-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
+}
+
+.chat-button {
+  margin-left: 1rem;
+  left: 106rem;
+}
+
+/* ===== GAME MENU (UNCHANGED) ===== */
+.game-options {
   display: flex;
   flex-direction: column;
   align-items: center;
-  position: relative;
-  margin-left: 60px; // leave space for collapsed sidebar
-  transition: margin-left 0.3s ease;
-
-  .user-sidebar.open + & {
-    margin-left: 200px; // push content when sidebar opens
-  }
-}
-
-/* Top Right Buttons */
-.logout-button,
-.chat-button {
-  position: absolute;
-  top: 1rem;
-  padding: 0.5rem 1rem;
-  border: none;
-  border-radius: 0.375rem;
-  font-weight: bold;
-  color: white;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-}
-
-.logout-button {
-  right: 1rem;
-  background-color: #ef4444;
-
-  &:hover {
-    background-color: #dc2626;
-  }
-}
-
-/* Close button inside chat */
-  .chat-close-button {
-    position: absolute;
-    top: 1rem;
-    left: 1rem;
-    background: transparent;
-    border: none;
-    font-size: 1.5rem;
-    font-weight: bold;
-    color: white;
-    cursor: pointer;
-    transition: color 0.2s ease;
-  
-    &:hover {
-      color: #ef4444;
-    }
-  }
-.chat-button {
-  right: 7.5rem;
-  background-color: #3b82f6;
-
-  &:hover {
-    background-color: #2563eb;
-  }
-}
-
-/* Centered Game Options */
-.game-options {
-  text-align: center;
+  gap: 2rem;
+  margin-top: 5rem;
 }
 
 .game-title {
   font-size: 2.5rem;
   font-weight: 700;
-  color: #1f2937;
+  color: #e879f9;
   margin-bottom: 2rem;
+  text-shadow: 0 0 10px rgba(232, 121, 249, 0.5);
 }
 
-/* Buttons in vertical column */
+/* ===== GAME BUTTONS (UNCHANGED) ===== */
 .game-buttons {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  width: 250px;
-  margin: 0 auto;
+  gap: 1.5rem;
+  width: 220px;
 }
 
 .game-button {
   padding: 1rem;
+  border-radius: 0.75rem;
   border: none;
-  border-radius: 0.5rem;
-  font-size: 1.1rem;
   font-weight: 600;
-  color: white;
+  font-size: 1.2rem;
   cursor: pointer;
-  transition: background-color 0.3s ease;
-
-  &.ahorcado {
-    background-color: #3b82f6;
-
-    &:hover {
-      background-color: #2563eb;
-    }
-  }
-
-  &.preguntados {
-    background-color: #8b5cf6;
-
-    &:hover {
-      background-color: #7c3aed;
-    }
-  }
-
-  &.mayor-menor {
-    background-color: #10b981;
-
-    &:hover {
-      background-color: #059669;
-    }
-  }
-
-  &.propio {
-    background-color: #f59e0b;
-
-    &:hover {
-      background-color: #d97706;
-    }
-  }
+  color: #fff;
+  transition: all 0.3s ease;
 }
 
-/* Chat Panel Styling */
+/* Different purple/fuchsia tones for each game button */
+.game-button.ahorcado { background: linear-gradient(135deg, #9333ea, #a855f7); }
+.game-button.preguntados { background: linear-gradient(135deg, #a855f7, #c084fc); }
+.game-button.mayor-menor { background: linear-gradient(135deg, #c084fc, #d8b4fe); }
+.game-button.propio { background: linear-gradient(135deg, #d8b4fe, #f5d0fe); }
+
+.game-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.5);
+}
+
+/* ===== CHAT PANEL (UNCHANGED) ===== */
 .chat-panel {
   position: fixed;
-  top: 0;
-  right: 0;
-  width: 400px;
-  height: 100%;
-  background-color: #1f1f1f;
-  color: white;
+  bottom: 1rem;
+  right: 0.5rem;
+  width: 440px;
+  height: 880px;
+  background-color: #222227;
+  border-radius: 0.75rem;
+  //box-shadow: 0 0 20px rgba(76, 58, 94, 0.5);
+  overflow-y: auto;
   z-index: 1000;
-  box-shadow: -2px 0 10px rgba(0, 0, 0, 0.5);
-  animation: slideIn 0.3s ease forwards;
+  padding: 0.5rem;
+  scrollbar-width: none;
 }
 
-
-
-/* Slide-in animation */
-@keyframes slideIn {
-  from {
-    transform: translateX(100%);
+/* ===== RESPONSIVE (ADJUSTED) ===== */
+@media (max-width: 768px) {
+  .game-container {
+    flex-direction: column;
   }
-  to {
-    transform: translateX(0%);
+  
+  .main-content {
+    width: 100%;
+    margin-left: 0;
+    padding-top: 2rem;
+  }
+
+  .game-buttons {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  /* TOP BUTTONS ON MOBILE (MOVED TO TOP-RIGHT with 30px offset) */
+  .logout-button, .chat-button {
+    position: absolute; 
+    /* UPDATED: Changed 1rem to 30px for more top padding */
+    top: 100px;
+    left: auto;
+    right: 1rem; /* Existing side padding */
+    margin-left: 0;
+    z-index: 1000; 
+  }
+
+  .chat-button {
+    /* UPDATED: Changed 1rem to 30px for more top padding */
+    top: 30px;
+    right: 7rem; 
+    left: auto;
   }
 }

@@ -1,0 +1,103 @@
+<div class="encuesta-container">
+  <h2 class="encuesta-title">📝 Encuesta</h2>
+
+  <!-- Mensaje de éxito -->
+  <div *ngIf="mensajeExito" class="mensaje-exito">
+    {{ mensajeExito }}
+  </div>
+
+  <form [formGroup]="encuestaForm" (ngSubmit)="enviarEncuesta()" class="encuesta-form">
+    <!-- Nombre y Apellido -->
+    <div class="form-group">
+      <label for="nombre">Nombre y Apellido:</label>
+      <input 
+        id="nombre" 
+        type="text" 
+        formControlName="nombre" 
+        class="encuesta-input"
+        placeholder="Escribe tu nombre completo"
+      />
+      <span class="error" *ngIf="submitted && f['nombre'].errors?.['required']">
+        Campo requerido
+      </span>
+    </div>
+
+    <!-- Edad -->
+    <div class="form-group">
+      <label for="edad">Edad:</label>
+      <input 
+        id="edad" 
+        type="number" 
+        formControlName="edad" 
+        class="encuesta-input"
+        placeholder="Ingresa tu edad"
+      />
+      <span class="error" *ngIf="submitted && f['edad'].errors?.['required']">
+        Campo requerido
+      </span>
+      <span class="error" *ngIf="submitted && f['edad'].errors?.['min']">
+        Debes ser mayor de 18
+      </span>
+      <span class="error" *ngIf="submitted && f['edad'].errors?.['max']">
+        Debes ser menor de 99
+      </span>
+    </div>
+
+    <!-- Teléfono -->
+    <div class="form-group">
+      <label for="telefono">Teléfono:</label>
+      <input 
+        id="telefono" 
+        maxlength="10" 
+        type="text" 
+        formControlName="telefono" 
+        class="encuesta-input"
+        placeholder="Ej: 3512345678"
+      />
+      <span class="error" *ngIf="submitted && f['telefono'].errors?.['required']">
+        Campo requerido
+      </span>
+      <span class="error" *ngIf="submitted && f['telefono'].errors?.['pattern']">
+        Solo números, máximo 10 dígitos
+      </span>
+    </div>
+
+    <!-- Preguntas -->
+    <div *ngFor="let pregunta of preguntas; let i = index" class="form-group">
+      <label>{{ pregunta.texto }}</label>
+
+      <!-- Radiobuttons -->
+      <div *ngIf="pregunta.tipo === 'radio'" class="options-group">
+        <div *ngFor="let opcion of pregunta.opciones" class="option-item">
+          <input type="radio" [formControl]="getRespuestaControl(i)" [value]="opcion" class="encuesta-radio"/>
+          <span>{{ opcion }}</span>
+        </div>
+      </div>
+
+      <!-- Checkbox: limitar solo una selección -->
+      <div *ngIf="pregunta.tipo === 'checkbox'" class="options-group">
+        <div *ngFor="let opcion of pregunta.opciones" class="option-item">
+          <input type="checkbox" [checked]="getRespuestaControl(i).value === opcion"
+                 (change)="getRespuestaControl(i).setValue($event.target.checked ? opcion : '')"
+                 class="encuesta-checkbox"/>
+          <span>{{ opcion }}</span>
+        </div>
+      </div>
+
+      <!-- Text -->
+      <div *ngIf="pregunta.tipo === 'text'">
+        <input type="text" [formControl]="getRespuestaControl(i)" class="encuesta-input"/>
+      </div>
+
+      <span class="error" *ngIf="submitted && getRespuestaControl(i).errors?.['required']">
+        Debe completar el campo
+      </span>
+    </div>
+
+    <!-- Buttons -->
+    <div class="form-buttons">
+      <button type="submit" class="btn-submit">Enviar</button>
+      <button type="button" class="btn-exit" (click)="reiniciarFormulario()">Salir</button>
+    </div>
+  </form>
+</div>

@@ -5,8 +5,8 @@ import { supabase } from '../../../supabaseClient';
 
 @Component({
   selector: 'app-chat',
-  standalone: true, // <-- standalone
-  imports: [CommonModule, FormsModule], // <-- required modules
+  standalone: true,
+  imports: [CommonModule, FormsModule],
   templateUrl: './chat-component.html',
   styleUrls: ['./chat-component.scss'],
 })
@@ -38,7 +38,6 @@ export class ChatComponent implements OnInit {
 
     setTimeout(() => this.scrollToBottom(), 50);
 
-    // Subscribe to real-time inserts
     supabase
       .channel('room1')
       .on(
@@ -55,7 +54,7 @@ export class ChatComponent implements OnInit {
   }
 
   onCloseClick() {
-    this.closeChatEvent.emit(); // notify parent
+    this.closeChatEvent.emit();
   }
 
   async sendMessage() {

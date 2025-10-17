@@ -1,37 +1,56 @@
-<div class="juego-container">
+<div class="juego-container" [ngClass]="{'large-ranking-container': juegoTerminado}">
   <h2>🃏 Juego: Mayor o Menor</h2>
 
-  <!-- Loading state -->
   <div *ngIf="loading" class="loading">
     ⏳ Cargando cartas...
   </div>
 
-  <!-- Game content -->
-  <div *ngIf="!loading && cartaActual">
+  <div *ngIf="!loading && !juegoTerminado && cartaActual">
 
-    <!-- Current card -->
     <div class="carta-container">
       <img [src]="getCartaImagen(cartaActual)" alt="Carta actual" class="carta" />
     </div>
 
-    <!-- Remaining cards -->
     <p>Cartas restantes: <strong>{{ cartasRestantes }}</strong></p>
-
-    <!-- Scores -->
     <p>Puntaje actual: <strong>{{ puntaje }}</strong></p>
-    <p>Puntaje total: <strong>{{ puntosTotales }}</strong></p>
+    
+    <p>Vidas: <strong>{{ vidas }}</strong></p>
 
-    <!-- Feedback message -->
     <p class="mensaje" *ngIf="mensaje">{{ mensaje }}</p>
 
-    <!-- Guess buttons -->
     <div class="botones">
-      <button (click)="adivinar('menor')" [disabled]="juegoTerminado">Menor</button>
-      <button (click)="adivinar('igual')" [disabled]="juegoTerminado">=</button>
-      <button (click)="adivinar('mayor')" [disabled]="juegoTerminado">Mayor</button>
+      <button (click)="adivinar('menor')" [disabled]="juegoTerminado || vidas <= 0">Menor</button>
+      <button (click)="adivinar('igual')" [disabled]="juegoTerminado || vidas <= 0">=</button>
+      <button (click)="adivinar('mayor')" [disabled]="juegoTerminado || vidas <= 0">Mayor</button>
     </div>
+  </div>
 
-    <!-- Restart button -->
-    <button *ngIf="juegoTerminado" (click)="iniciarJuego()">Reiniciar</button>
+  <div *ngIf="juegoTerminado && ranking.length > 0" class="ranking-container">
+    <h3>🏆 Ranking Top 5</h3>
+    <table class="ranking-table">
+      <thead>
+        <tr>
+          <th>Posición</th>
+          <th>Jugador</th>
+          <th>Puntaje</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let jugador of ranking; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ jugador.jugador }}</td> 
+          <td>{{ jugador.puntaje }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="botones-final">
+      <button (click)="reiniciarJuego()">🔁 Jugar de nuevo</button>
+      <button (click)="salir()">🚪 Salir</button>
+    </div>
+  </div>
+
+  <div *ngIf="juegoTerminado && ranking.length === 0 && !loading" class="loading">
+    Guardando resultado...
   </div>
 </div>

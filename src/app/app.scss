@@ -1,0 +1,31 @@
+/* ===== BREADCRUMB NAV ===== */
+.breadcrumb-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 1rem 2rem;
+  background-color: #121214; /* dark background */
+  display: flex;
+  align-items: center;
+  font-family: 'Arial', sans-serif;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  z-index: 1000; /* above everything */
+}
+
+.breadcrumb-link {
+  color: #c084fc; /* purple/fuchsia accent */
+  font-weight: 600;
+  font-size: 1.1rem;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.breadcrumb-link:hover {
+  color: #a855f7;
+}
+
+.separator {
+  color: #888;
+  margin: 0 0.5rem;
+}

@@ -1,26 +1,51 @@
 <div class="juego-container">
-  <h2>🧠 Trivia Dragon Ball</h2>
+  <h2>🧠 Trivia Dragon Ball Z</h2>
 
+  <!-- Loading -->
   <div *ngIf="loading" class="loading">
     ⏳ Cargando personajes...
   </div>
 
-  <div *ngIf="!loading && personajeActual">
-    <p><strong>Personaje actual:</strong> {{ personajeActual.name }}</p>
-    <p><strong>Origen:</strong> {{ personajeActual.origin || 'Desconocido' }}</p>
-    <p><strong>Especie:</strong> {{ personajeActual.species || 'Desconocida' }}</p>
-    <p><strong>Afiliaciones:</strong> {{ personajeActual.affiliations?.join(', ') || 'Ninguna' }}</p>
-
-    <p>Puntaje actual: <strong>{{ puntaje }}</strong></p>
-    <p>Puntaje total: <strong>{{ puntosTotales }}</strong></p>
-    <p class="mensaje" *ngIf="mensaje">{{ mensaje }}</p>
-
-    <div class="botones">
-      <input #respuesta type="text" placeholder="Escribe el nombre..." />
-      <button (click)="adivinar(respuesta.value)" [disabled]="juegoTerminado">Adivinar</button>
+  <!-- Game in progress -->
+  <div *ngIf="!loading && !juegoTerminado && personajeActual">
+    <!-- Character Image -->
+    <div class="imagen-personaje">
+      <img [src]="personajeActual.imageUrl" alt="Personaje a adivinar">
     </div>
 
-    <button *ngIf="juegoTerminado" (click)="iniciarJuego()">Reiniciar</button>
-    <p>Personajes restantes: {{ personajes.length }}</p>
+    <!-- Name options -->
+    <div class="opciones-nombres">
+      <button class="opcion-btn" *ngFor="let opcion of opciones" (click)="elegirOpcion(opcion)">
+        {{ opcion.name }}
+      </button>
+    </div>
+
+    <!-- Messages -->
+    <p class="mensaje" *ngIf="mensaje">{{ mensaje }}</p>
+
+    <!-- Score & Lives -->
+    <p>Puntaje total: {{ puntosTotales }}</p>
+    <p>Vidas: {{ vidas }}/{{ maxVidas }}</p>
+  </div>
+
+  <!-- Game over -->
+  <div *ngIf="juegoTerminado && !loading">
+    <p>💀 ¡Juego terminado! Tu puntaje: {{ puntaje }}</p>
+
+    <!-- Top 5 Ranking -->
+    <div *ngIf="ranking.length > 0" class="ranking">
+      <h3>🏆 Top 5</h3>
+      <ol>
+        <li *ngFor="let item of ranking">
+          {{ item.jugador }} - {{ item.puntaje }}
+        </li>
+      </ol>
+    </div>
+
+    <!-- Control buttons -->
+    <div class="botones-final">
+      <button (click)="reiniciarJuego()">🔁 Reiniciar</button>
+      <button (click)="salir()">🚪 Salir</button>
+    </div>
   </div>
 </div>

@@ -1,34 +1,207 @@
-.ahorcado-game {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  font-family: Arial, sans-serif;
+/* ================================================= */
+/* ===== HANGMAN GAME CONTAINER STYLES ===== */
+/* ================================================= */
 
-  .sprite-image {
-    width: 200px;      /* control displayed width */
-    height: auto;      /* maintain aspect ratio */
+.ahorcado-game {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    
+    /* --- Encapsulation: Game Box Style --- */
+    background-color: #222227; /* Dark background for the box */
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(168, 85, 247, 0.4); /* Purple shadow */
+    
+    /* NOTE: Using the requested wide width for the container */
+    max-width: 95%; /* Responsive safety */
+    width: 900px; /* Primary requested width */
+    margin: 20px auto; 
+    
+    /* Ensures the ranking takes the full space when replacing game content */
+    min-height: 600px; 
+}
+
+/* ------------------------------------------------- */
+/* ===== Game Content (Hidden when ranking is visible) ===== */
+/* ------------------------------------------------- */
+.game-content {
+    display: contents; /* Allows children to flow directly into .ahorcado-game */
+}
+
+/* ------------------------------------------------- */
+/* ===== Image (Sprite) ===== */
+/* ------------------------------------------------- */
+.ahorcado-game .sprite-image {
+    width: 250px; 
+    height: auto; 
     display: block;
     margin: 20px auto;
-  }
+    border: 1px solid #444; 
+    border-radius: 4px;
+}
 
-  .letters button {
-    margin: 2px;
-    padding: 5px 10px;
-    width: 35px;       /* optional fixed width */
-    height: 35px;      /* optional fixed height */
-    cursor: pointer;
-  }
-
-  .word {
-    font-size: 2rem;
-    letter-spacing: 0.3rem;
+/* ------------------------------------------------- */
+/* ===== Letter Buttons (Keyboard) ===== */
+/* ------------------------------------------------- */
+.ahorcado-game .letters {
+    max-width: 100%;
     text-align: center;
-  }
+}
 
-  .status {
+.ahorcado-game .letters button {
+    margin: 3px;
+    padding: 5px 10px;
+    width: 40px; 
+    height: 40px; 
+    cursor: pointer;
+    
+    /* THEME COLOR: Default Letter Button Style */
+    background-color: #4a4a58;
+    color: #f3e8ff;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    transition: background-color 0.1s;
+}
+
+.ahorcado-game .letters button:hover:not(:disabled) {
+    background-color: #a855f7; /* Fuchsia hover */
+}
+
+.ahorcado-game .letters button:disabled {
+    background-color: #3e3e44;
+    color: #777;
+    cursor: not-allowed;
+}
+
+
+/* ------------------------------------------------- */
+/* ===== Word & Status ===== */
+/* ------------------------------------------------- */
+.ahorcado-game .word {
+    font-size: 3rem; 
+    letter-spacing: 0.8rem; 
+    text-align: center;
+    margin: 25px 0;
+    color: #e879f9; /* Bright fuchsia for the word */
+    font-weight: bold;
+}
+
+.ahorcado-game .status {
     font-size: 1.5rem;
     font-weight: bold;
     text-align: center;
     margin-top: 10px;
-  }
+    color: #f3e8ff; /* Default status color */
+}
+
+/* ------------------------------------------------- */
+/* ===== GAME END STATUS (Inside ranking-container) ===== */
+/* ------------------------------------------------- */
+.ahorcado-game .game-end-status {
+    margin-bottom: 30px;
+}
+.ahorcado-game .game-end-status h2 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+.ahorcado-game .game-end-status p {
+    font-size: 1.2rem;
+}
+
+
+/* ------------------------------------------------- */
+/* ===== EMBEDDED RANKING SECTION (HANGMAN) ===== */
+/* ------------------------------------------------- */
+
+.ahorcado-game .ranking-container {
+    /* Occupies the space of the main game content */
+    width: 100%;
+    margin: 40px 0 10px 0; /* Add top margin to separate from title */
+    text-align: center;
+    background-color: #1f1f1f; 
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 15px rgba(168, 85, 247, 0.2); /* Subtle inner shadow */
+}
+
+.ahorcado-game .ranking-container h3 {
+    color: #c084fc; 
+    margin-bottom: 20px;
+    font-size: 2rem; /* Large title for visibility in wide container */
+}
+
+/* Ranking Table style - Wide and clear */
+.ahorcado-game .ranking-table {
+    width: 80%; /* Takes most of the available width */
+    max-width: 700px;
+    margin: 20px auto; /* Center the table */
+    border-collapse: collapse;
+    font-size: 1.2rem;
+    background: #292929; 
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+
+    th, td {
+        border: 1px solid #4a4a58; 
+        padding: 15px 20px; /* Generous padding */
+        text-align: left;
+    }
+
+    th {
+        background-color: #3e3e44; 
+        color: #f3e8ff;
+        font-weight: 700;
+    }
+
+    td:first-child {
+        font-weight: bold;
+        width: 10%; /* Makes position column narrow */
+    }
+
+    tr:nth-child(even) {
+        background-color: #222227; /* Alternate row color */
+    }
+}
+
+/* ------------------------------------------------- */
+/* ===== Action Buttons (Restart/Exit) (Used for ranking) ===== */
+/* ------------------------------------------------- */
+.ahorcado-game .actions {
+    display: flex;
+    gap: 15px; 
+    margin-top: 25px; 
+}
+
+.ahorcado-game .actions button {
+    padding: 10px 20px; 
+    font-size: 1.1rem; 
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #fff;
+}
+
+/* THEME COLOR: Restart Button */
+.ahorcado-game .actions .restart-btn {
+    background: linear-gradient(135deg, #9333ea, #a855f7);
+}
+
+.ahorcado-game .actions .restart-btn:hover {
+    background: linear-gradient(135deg, #a855f7, #c084fc);
+    transform: scale(1.05);
+}
+
+/* THEME COLOR: Exit Button */
+.ahorcado-game .actions .exit-btn {
+    background-color: #6d28d9; 
+}
+
+.ahorcado-game .actions .exit-btn:hover {
+    background-color: #4c1d95; 
+    transform: scale(1.05);
 }

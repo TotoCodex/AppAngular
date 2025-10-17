@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { CommonModule } from '@angular/common'; // ✅ Agregado
+import { CommonModule } from '@angular/common'; 
 import { supabase } from '../../../supabaseClient';
 
 @Component({
@@ -9,7 +9,7 @@ import { supabase } from '../../../supabaseClient';
   standalone: true,
   imports: [
     ReactiveFormsModule,
-    CommonModule // ✅ Agregado aquí para habilitar *ngIf y ngClass
+    CommonModule 
   ],
   templateUrl: './register-component.html',
   styleUrls: ['./register-component.scss']

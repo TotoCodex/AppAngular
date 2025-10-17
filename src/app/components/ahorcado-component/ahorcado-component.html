@@ -1,30 +1,63 @@
 <div class="ahorcado-game">
-  <h2>Ahorcado</h2>
+  <h2>⚰️ Juego: El Ahorcado</h2>
 
-  <!-- Hangman sprite -->
-  <img [src]="currentSprite" alt="Ahorcado" class="sprite-image" />
+  <div *ngIf="!gameOver" class="game-content">
+    
+    <div class="status">
+        <p *ngIf="win" style="color: #4CAF50;">¡GANASTE! 🎉</p>
+        <p *ngIf="!win && incorrectGuesses > 0">Fallos: {{ incorrectGuesses }} / {{ maxMistakes }}</p>
+    </div>
 
-  <!-- Word display -->
-  <p class="word">
-    <span *ngFor="let char of wordToGuess.split('')">
-      {{ guessedLetters.includes(char) ? char : '_' }}
-    </span>
-  </p>
+    <img [src]="currentSprite" alt="Estado del ahorcado" class="sprite-image" />
 
-  <!-- Letters buttons -->
-  <div class="letters">
-    <button *ngFor="let letter of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')"
-            (click)="guessLetter(letter)"
-            [disabled]="guessedLetters.includes(letter) || gameOver">
-      {{ letter }}
-    </button>
+    <div class="word">
+      <ng-container *ngFor="let char of wordToGuess.split(''); let i = index">
+        {{ guessedLetters.includes(char) ? char : '_' }}
+        {{ i < wordToGuess.length - 1 ? ' ' : '' }}
+      </ng-container>
+    </div>
+
+    <div class="letters">
+      <button
+        *ngFor="let letter of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')"
+        (click)="guessLetter(letter)"
+        [disabled]="guessedLetters.includes(letter) || gameOver"
+      >
+        {{ letter }}
+      </button>
+    </div>
   </div>
 
-  <!-- Status -->
-  <p *ngIf="gameOver" class="status">
-    {{ win ? '¡Ganaste!' : 'Perdiste 😞' }}
-  </p>
 
-  <!-- Restart button -->
-  <button (click)="restartGame()" class="restart-btn">Reiniciar Juego</button>
+  <div *ngIf="gameOver" class="ranking-container">
+    <div class="game-end-status">
+        <h2>
+            {{ win ? '🎉 ¡Felicidades, Ganaste!' : '💀 Juego Terminado' }}
+        </h2>
+        <p>Palabra: <strong>{{ wordToGuess }}</strong></p>
+    </div>
+
+    <h3>🏆 Ranking Top 5</h3>
+    <table class="ranking-table">
+      <thead>
+        <tr>
+          <th>Posición</th>
+          <th>Jugador</th>
+          <th>Puntaje</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of ranking; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ item.jugador }}</td>
+          <td>{{ item.puntaje }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="actions">
+      <button (click)="restartGame()" class="restart-btn">🔁 Jugar de nuevo</button>
+      <button (click)="salir()" class="exit-btn">🚪 Salir</button>
+    </div>
+  </div>
 </div>

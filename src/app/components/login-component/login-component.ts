@@ -6,8 +6,8 @@ import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-login',
-  standalone: true, // <-- Make standalone
-  imports: [ReactiveFormsModule, CommonModule], // <-- Required modules
+  standalone: true, 
+  imports: [ReactiveFormsModule, CommonModule], 
   templateUrl: './login-component.html',
   styleUrls: ['./login-component.scss']
 })

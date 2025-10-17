@@ -1,9 +1,10 @@
-<nav>
-  <a routerLink="/home">
-    Home 
-  </a> |
-  <a routerLink="/quien-soy">
-    Quién Soy
-  </a> 
+<!-- app.component.html -->
+<nav class="breadcrumb-nav">
+  <a routerLink="/home" class="breadcrumb-link">Home</a>
+  <span class="separator">|</span>
+  <a routerLink="/quien-soy" class="breadcrumb-link">Quién Soy</a>
+  <span class="separator">|</span>
+  <a routerLink="/encuesta" class="breadcrumb-link">Encuesta</a>
 </nav>
+
 <router-outlet></router-outlet>

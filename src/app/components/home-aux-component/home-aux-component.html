@@ -1,37 +1,41 @@
 <div class="game-container">
-  <!-- Sidebar -->
-  <div class="user-sidebar" [class.open]="sidebarOpen">
-    <button class="sidebar-toggle" (click)="toggleSidebar()">☰</button>
-    <div class="sidebar-content" *ngIf="sidebarOpen">
-      <p class="user-email">{{ email }}</p>
-    </div>
-  </div>
-
-  <!-- Main Content -->
-  <div class="main-content">
-    <!-- Top Buttons -->
+  <div class="above-buttons">
     <button class="logout-button" (click)="logout()">Log Out</button>
     <button class="chat-button" (click)="openChat()">💬 Chat</button>
-
-    <!-- Game Menu -->
+  </div>
+  <div class="main-content">
     <div *ngIf="!selectedGame" class="game-options">
       <h1 class="game-title">Selecciona un Juego</h1>
       <div class="game-buttons">
         <button class="game-button ahorcado" (click)="selectGame('ahorcado')">AHORCADO</button>
         <button class="game-button preguntados" (click)="selectGame('preguntados')">PREGUNTADOS</button>
         <button class="game-button mayor-menor" (click)="selectGame('mayor-menor')">MAYOR O MENOR</button>
-        <button class="game-button propio">PROPIO</button>
+        <button class="game-button propio" (click)="selectGame('propio')">BLOQUES QUE CAEN</button>
       </div>
     </div>
 
-    <!-- Chat Panel -->
     <div *ngIf="isChatOpen" class="chat-panel">
       <app-chat (closeChatEvent)="closeChat()"></app-chat>
     </div>
 
-    <!-- Game Components -->
-    <app-ahorcado-component *ngIf="selectedGame === 'ahorcado'"></app-ahorcado-component>
-    <app-mayor-menor *ngIf="selectedGame === 'mayor-menor'"></app-mayor-menor>
-    <app-preguntados *ngIf="selectedGame === 'preguntados'"></app-preguntados>
+    <app-ahorcado-component 
+      *ngIf="selectedGame === 'ahorcado'"
+      (salirJuego)="backToMenu()">
+    </app-ahorcado-component>
+    
+    <app-mayor-menor 
+      *ngIf="selectedGame === 'mayor-menor'"
+      (salirJuego)="backToMenu()">
+    </app-mayor-menor>
+    
+    <app-preguntados 
+      *ngIf="selectedGame === 'preguntados'"
+      (salirJuego)="backToMenu()">
+    </app-preguntados>
+    
+    <app-juego-propio 
+      *ngIf="selectedGame === 'propio'"
+      (salirJuego)="backToMenu()">
+    </app-juego-propio>
   </div>
 </div>

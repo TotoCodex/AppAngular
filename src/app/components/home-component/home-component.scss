@@ -1,50 +1,79 @@
-.text-center {
+/* ===== GENERAL CONTAINER ===== */
+.home-container {
+  background-color: #1a1b1e; /* ChatGPT dark background */
+  color: #f3e8ff; /* soft lavender text */
   text-align: center;
+  padding: 2rem 2rem 5rem 2rem; /* reduced top padding to move content up */
+  padding-top: 30vh; /* 5% of viewport height from the top */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* align items closer to top */
+  align-items: center;
+  font-family: 'Poppins', sans-serif;
 }
 
-.p-10 {
-  padding: 2.5rem; /* 10 * 0.25rem */
-}
-
-.text-4xl {
-  font-size: 2.25rem; /* 36px */
-  line-height: 2.5rem; /* 40px */
-}
-
-.font-bold {
+/* ===== TITLE ===== */
+.home-title {
+  font-size: 3rem;
   font-weight: 700;
+  color: #e879f9; /* fuchsia accent */
+  margin-bottom: 3rem;
+  text-shadow: 0 0 15px rgba(232, 121, 249, 0.3);
+  letter-spacing: 1px;
 }
 
-.mb-6 {
-  margin-bottom: 1.5rem; /* 24px */
+/* ===== BUTTON GROUP ===== */
+.button-group {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
-.space-x-4 > * + * {
-  margin-left: 1rem; /* 16px */
-}
-
+/* ===== BUTTONS ===== */
 .btn {
-  padding: 0.75rem 1.5rem; /* 12px 24px */
+  padding: 1.25rem 2.5rem;
+  font-size: 1.25rem;
   font-weight: 600;
-  border-radius: 0.5rem; /* 8px */
+  border-radius: 1rem;
   border: none;
   cursor: pointer;
-  transition: background-color 0.3s ease;
+  transition: all 0.3s ease;
   color: white;
+  min-width: 200px;
+  box-shadow: 0 0 10px rgba(232, 121, 249, 0.1);
 }
 
+/* Login Button (Purple) */
 .btn-login {
-  background-color: #2563eb; /* azul similar a Tailwind bg-blue-600 */
+  background: linear-gradient(135deg, #9333ea, #a855f7);
 }
-
 .btn-login:hover {
-  background-color: #1d4ed8; /* hover bg-blue-700 */
+  background: linear-gradient(135deg, #a855f7, #c084fc);
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.6);
+  transform: scale(1.05);
 }
 
+/* Register Button (Fuchsia) */
 .btn-register {
-  background-color: #16a34a; /* verde similar a Tailwind bg-green-600 */
+  background: linear-gradient(135deg, #db2777, #ec4899);
+}
+.btn-register:hover {
+  background: linear-gradient(135deg, #ec4899, #f472b6);
+  box-shadow: 0 0 20px rgba(236, 72, 153, 0.6);
+  transform: scale(1.05);
 }
 
-.btn-register:hover {
-  background-color: #15803d; /* hover bg-green-700 */
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+  .home-title {
+    font-size: 2.2rem;
+  }
+
+  .btn {
+    font-size: 1.1rem;
+    min-width: 160px;
+    padding: 1rem 2rem;
+  }
 }
